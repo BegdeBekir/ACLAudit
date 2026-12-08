@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aclaudit"
+version = "1.0.0"
+description = "Read the security descriptors every domain user can read and list the ACL attack paths an attacker would take: who can DCSync, who controls the domain object, AdminSDHolder, Domain Admins and its members, the DCs and their GPOs, which broad groups control anything, who owns tier-0 objects and computers, and who can read gMSA passwords — with the paths usable by your own account flagged."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "BegdeBekir"}]
+keywords = ["pentest", "security", "network", "active-directory", "acl", "dacl", "dcsync", "shadow-credentials", "adminsdholder", "gpo", "attack-path"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Environment :: Console",
+    "Intended Audience :: Information Technology",
+    "Topic :: Security",
+    "Topic :: System :: Networking",
+]
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.urls]
+Homepage = "https://github.com/BegdeBekir/ACLAudit"
+Issues = "https://github.com/BegdeBekir/ACLAudit/issues"
+
+[project.scripts]
+aclaudit = "aclaudit.cli:main"
+
+[tool.setuptools]
+packages = ["aclaudit"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
