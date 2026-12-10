@@ -4,6 +4,10 @@
 
 **Read the security descriptors every domain user can read and list the ACL attack paths an attacker would take: who can DCSync, who controls the domain object, AdminSDHolder, Domain Admins and its members, the DCs and their GPOs, which broad groups control anything, who owns tier-0 objects and computers, and who can read gMSA passwords — with the paths usable by your own account flagged.**
 
+![ACLAudit — a real run](docs/demo.svg)
+
+<sub>A real run, recorded for this README — where it ran is in the window title and under [Tested against](#tested-against).</sub>
+
 CreateChild / CreateComputer / CreateUser / CreateGroup on OUs and containers are edges too: whoever can create
 computer accounts in an OU is not bound by MachineAccountQuota (and in a tier-0 OU it is critical).
 

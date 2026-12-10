@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1090" height="510" viewBox="0 0 1090 510" role="img" aria-label="aclaudit — network lab (Samba AD + services)">
+<rect width="1090" height="510" rx="10" fill="#0d1117"/>
+<rect width="1090" height="30" rx="10" fill="#161b22"/><rect y="20" width="1090" height="10" fill="#161b22"/>
+<circle cx="18" cy="15" r="6" fill="#ff5f57"/><circle cx="38" cy="15" r="6" fill="#febc2e"/><circle cx="58" cy="15" r="6" fill="#28c840"/>
+<text x="545" y="19" text-anchor="middle" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12">aclaudit — network lab (Samba AD + services)</text>
+<g font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" xml:space="preserve" style="white-space:pre">
+<text x="20" y="62"><tspan fill="#3fb950" font-weight="bold">$ </tspan><tspan fill="#e6edf3">aclaudit --from scan.json -u auditor -p '***' -d lab.local</tspan></text>
+<text x="20" y="89"><tspan fill="#79c0ff" font-weight="bold">SEVERITY  PRINCIPAL            RIGHT                 TARGET                                                        TYPE           NOW</tspan></text>
+<text x="20" y="107"><tspan fill="#484f58">--------  -------------------  --------------------  ------------------------------------------------------------  -------------  ---</tspan></text>
+<text x="20" y="125"><tspan fill="#c9d1d9">critical  auditor              ForceChangePassword   old_admin                                                     user           yes</tspan></text>
+<text x="20" y="143"><tspan fill="#c9d1d9">critical  gpo_editor           GenericAll            GPO Default Domain Policy {31B2F340-016D-11D2-945F-00C04FB9…  gpo            no</tspan></text>
+<text x="20" y="161"><tspan fill="#c9d1d9">critical  gpo_editor           WriteGPLink           OU=Domain Controllers,DC=lab,DC=local                         ou             no</tspan></text>
+<text x="20" y="179"><tspan fill="#c9d1d9">critical  helpdesk             WriteDacl             CN=AdminSDHolder,CN=System,DC=lab,DC=local                    adminsdholder  no</tspan></text>
+<text x="20" y="197"><tspan fill="#c9d1d9">critical  helpdesk             GenericWrite          Domain Admins                                                 group          no</tspan></text>
+<text x="20" y="215"><tspan fill="#c9d1d9">critical  svc_sql              WriteSPN              old_admin                                                     user           no</tspan></text>
+<text x="20" y="233"><tspan fill="#c9d1d9">critical  syncsvc              DCSync                DC=lab,DC=local                                               domain         no</tspan></text>
+<text x="20" y="251"><tspan fill="#c9d1d9">high      Authenticated Users  AddMember             IT-Support                                                    group          yes</tspan></text>
+<text x="20" y="269"><tspan fill="#c9d1d9">high      Domain Users         AddKeyCredentialLink  FILESRV02$                                                    computer       yes</tspan></text>
+<text x="20" y="305"><tspan fill="#79c0ff" font-weight="bold">SEVERITY  TARGET          FINDING</tspan></text>
+<text x="20" y="323"><tspan fill="#484f58">--------  --------------  ------------------------------------------------------------------------------------------------</tspan></text>
+<text x="20" y="341"><tspan fill="#ff5c5c" font-weight="bold">CRITICAL</tspan><tspan fill="#c9d1d9">  10.77.0.10:389  helpdesk has WriteDacl on AdminSDHolder</tspan></text>
+<text x="20" y="359"><tspan fill="#ff5c5c" font-weight="bold">CRITICAL</tspan><tspan fill="#c9d1d9">  10.77.0.10:389  syncsvc can DCSync</tspan></text>
+<text x="20" y="377"><tspan fill="#ff5c5c" font-weight="bold">CRITICAL</tspan><tspan fill="#c9d1d9">  10.77.0.10:389  gpo_editor can modify 1 GPO(s) (GenericAll)</tspan></text>
+<text x="20" y="395"><tspan fill="#ff5c5c" font-weight="bold">CRITICAL</tspan><tspan fill="#c9d1d9">  10.77.0.10:389  gpo_editor has WriteGPLink on 1 tier-0 object(s)</tspan></text>
+<text x="20" y="413"><tspan fill="#ff5c5c" font-weight="bold">CRITICAL</tspan><tspan fill="#c9d1d9">  10.77.0.10:389  svc_sql has WriteSPN on 1 tier-0 object(s)</tspan></text>
+<text x="20" y="431"><tspan fill="#ff5c5c" font-weight="bold">CRITICAL</tspan><tspan fill="#c9d1d9">  10.77.0.10:389  auditor has ForceChangePassword on 1 tier-0 object(s) — usable by the audit account</tspan></text>
+<text x="20" y="449"><tspan fill="#ff5c5c" font-weight="bold">CRITICAL</tspan><tspan fill="#c9d1d9">  10.77.0.10:389  helpdesk has GenericWrite on 1 tier-0 object(s)</tspan></text>
+<text x="20" y="467"><tspan fill="#ff9f43" font-weight="bold">HIGH</tspan><tspan fill="#c9d1d9">      10.77.0.10:389  Authenticated Users (broad group) has AddMember on 1 object(s) — usable by the audit account</tspan></text>
+<text x="20" y="485"><tspan fill="#ff9f43" font-weight="bold">HIGH</tspan><tspan fill="#c9d1d9">      10.77.0.10:389  Domain Users (broad group) has AddKeyCredentialLink on 1 object(s) — usable by the audit account</tspan></text>
+</g>
+</svg>
